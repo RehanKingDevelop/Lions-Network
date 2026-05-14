@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Lions Network Marketing | Real Estate & Investment Consultancy</title>
+
+<!-- TAILWIND -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --gold:#d4a017;
+  --gold2:#f5b042;
+  --darkgold:#b8860b;
+  --navy:#1e2a47;
+  --cream:#fef8e8;
+  --orange:#e67e22;
+  --dark:#2c3e50;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--cream);
+  color:var(--dark);
+  overflow-x:hidden;
+}
+
+/* HEADINGS */
+h1,h2,h3,h4{
+  font-family:'Playfair Display',serif;
+}
+
+/* GOLD SHINE */
+@keyframes goldShine {
+  0% { background-position: -200px; }
+  100% { background-position: 200px; }
+}
+
+.gold-text{
+  background:linear-gradient(
+  90deg,
+  #d4a017,
+  #f5b042,
+  #fff2b3,
+  #d4a017);
+
+  background-size:200px;
+
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+
+  animation:goldShine 3s infinite linear;
+}
+
+/* LION ROAR */
+@keyframes lionRoar {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.05) rotate(-2deg); }
+  50% { transform: scale(1.1) rotate(2deg); filter: drop-shadow(0 0 8px #d4a017); }
+  75% { transform: scale(1.05) rotate(-2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.lion-logo:hover{
+  animation:lionRoar 0.5s ease-in-out;
+}
+
+/* FADE UP */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.fade-up{
+  opacity:0;
+}
+
+.fade-up.show{
+  animation:fadeUp 0.9s ease forwards;
+}
+
+/* GOLD GLOW */
+.glow-hover{
+  transition:0.4s ease;
+}
+
+.glow-hover:hover{
+  box-shadow:0 0 30px rgba(212,160,23,0.35);
+  border-color:rgba(212,160,23,0.6);
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+
+  background:
+  linear-gradient(rgba(30,42,71,0.88),rgba(30,42,71,0.88)),
+  url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1600&auto=format&fit=crop');
+
+  background-size:cover;
+  background-position:center;
+
+  position:relative;
+  overflow:hidden;
+}
+
+/* LION SILHOUETTE */
+.lion-bg{
+  position:absolute;
+  right:-80px;
+  bottom:-20px;
+  font-size:420px;
+  color:rgba(212,160,23,0.08);
+  transform:rotate(-8deg);
+  animation:floatLion 6s ease-in-out infinite;
+}
+
+@keyframes floatLion{
+  0%,100%{
+    transform:translateY(0px) rotate(-8deg);
+  }
+
+  50%{
+    transform:translateY(-15px) rotate(-6deg);
+  }
+}
+
+/* BUTTON */
+.gold-btn{
+  background:linear-gradient(135deg,var(--gold),var(--orange));
+  position:relative;
+  overflow:hidden;
+}
+
+.gold-btn::before{
+  content:'';
+  position:absolute;
+  width:0;
+  height:0;
+  border-radius:50%;
+  background:rgba(255,255,255,0.3);
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  transition:0.6s;
+}
+
+.gold-btn:hover::before{
+  width:320px;
+  height:320px;
+}
+
+.gold-btn:hover{
+  transform:translateY(-2px);
+}
+
+/* PROPERTY CARD */
+.property-card{
+  transition:0.4s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.property-card:hover{
+  transform:translateY(-10px) scale(1.02);
+  border-color:rgba(212,160,23,0.5);
+  box-shadow:0 20px 45px rgba(0,0,0,0.15);
+}
+
+/* PAW */
+.paw-hover{
+  position:absolute;
+  top:15px;
+  right:15px;
+  color:rgba(212,160,23,0.15);
+  font-size:34px;
+  opacity:0;
+  transition:0.4s;
+}
+
+.property-card:hover .paw-hover{
+  opacity:1;
+  transform:scale(1.2);
+}
+
+/* STARS */
+.stars i{
+  color:var(--gold2);
+  margin-right:2px;
+}
+
+/* PAW FOOTER */
+.footer-paws{
+  background-image:
+  radial-gradient(circle at 20px 20px, rgba(212,160,23,0.06) 8px, transparent 9px),
+  radial-gradient(circle at 40px 20px, rgba(212,160,23,0.06) 8px, transparent 9px),
+  radial-gradient(circle at 30px 38px, rgba(212,160,23,0.06) 12px, transparent 13px);
+
+  background-size:80px 80px;
+}
+
+/* NAV LINK */
+.nav-link{
+  position:relative;
+}
+
+.nav-link::after{
+  content:'';
+  position:absolute;
+  width:0;
+  height:2px;
+  background:var(--gold2);
+  left:0;
+  bottom:-6px;
+  transition:0.3s;
+}
+
+.nav-link:hover::after{
+  width:100%;
+}
+
+/* WHATSAPP */
+.whatsapp{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  background:#25D366;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  z-index:999;
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  transition:0.3s;
+}
+
+.whatsapp:hover{
+  transform:scale(1.1);
+}
+
+@media(max-width:768px){
+
+  .lion-bg{
+    font-size:250px;
+    right:-40px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-[#1e2a47]/95 backdrop-blur-md border-b border-white/10">
+
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+
+<!-- LOGO -->
+<div class="flex items-center gap-4">
+
+<div class="lion-logo w-14 h-14 rounded-full bg-gradient-to-br from-[#d4a017] to-[#f5b042] flex items-center justify-center text-white text-3xl shadow-lg">
+
+🦁
+
+</div>
+
+<div>
+
+<h1 class="text-2xl font-bold gold-text">
+LIONS NETWORK
+</h1>
+
+<p class="text-xs text-gray-300 tracking-[2px]">
+KING OF REAL ESTATE INVESTMENT
+</p>
+
+</div>
+
+</div>
+
+<!-- MENU -->
+<div class="hidden lg:flex items-center gap-8 text-white font-medium">
+
+<a href="#home" class="nav-link">Home</a>
+<a href="#properties" class="nav-link">Properties</a>
+<a href="#investments" class="nav-link">Investments</a>
+<a href="#about" class="nav-link">About</a>
+<a href="#contact" class="nav-link">Contact</a>
+
+</div>
+
+<a href="tel:+922132780495"
+class="hidden md:inline-block gold-btn text-white px-6 py-3 rounded-full font-semibold transition">
+
+Call Now
+
+</a>
+
+</div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero flex items-center pt-28 text-white">
+
+<div class="lion-bg">
+<i class="fas fa-crown"></i>
+</div>
+
+<div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+
+<!-- LEFT -->
+<div>
+
+<div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 px-4 py-2 rounded-full text-sm mb-6">
+
+<i class="fas fa-location-dot text-[#f5b042]"></i>
+
+Caesar's Tower - Shahra-e-Faisal
+
+</div>
+
+<h1 class="text-5xl lg:text-7xl leading-tight font-bold mb-6">
+
+<span class="gold-text">
+Roar into Your Dream Investment
+</span>
+
+</h1>
+
+<p class="text-xl text-gray-200 leading-relaxed mb-8">
+
+Your Trusted Investment Partner in Karachi for premium real estate, high ROI opportunities, and secure investments.
+
+</p>
+
+<!-- STARS -->
+<div class="flex items-center gap-4 mb-8">
+
+<div class="stars text-2xl">
+
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+
+</div>
+
+<div>
+
+<span class="text-2xl font-bold">
+4.4
+</span>
+
+<span class="text-gray-300">
+(14 Google Reviews)
+</span>
+
+</div>
+
+</div>
+
+<!-- BUTTONS -->
+<div class="flex flex-wrap gap-4 mb-10">
+
+<a href="#properties"
+class="gold-btn px-8 py-4 rounded-full text-white font-semibold shadow-2xl transition">
+
+Browse Properties
+
+</a>
+
+<a href="#contact"
+class="border border-white/30 hover:bg-white hover:text-[#1e2a47] transition px-8 py-4 rounded-full font-semibold">
+
+Claim Your Territory
+
+</a>
+
+</div>
+
+<!-- BADGES -->
+<div class="flex flex-wrap gap-3">
+
+<span class="bg-[#d4a017]/20 border border-[#d4a017]/40 px-4 py-2 rounded-full text-sm">
+investment opportunities
+</span>
+
+<span class="bg-[#d4a017]/20 border border-[#d4a017]/40 px-4 py-2 rounded-full text-sm">
+return on investment
+</span>
+
+<span class="bg-[#d4a017]/20 border border-[#d4a017]/40 px-4 py-2 rounded-full text-sm">
+caring staff
+</span>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+<div class="relative">
+
+<div class="bg-white/10 backdrop-blur-lg rounded-[35px] p-10 border border-white/20 shadow-2xl">
+
+<div class="flex justify-center mb-8">
+
+<div class="lion-logo text-8xl text-[#f5b042]">
+
+🦁
+
+</div>
+
+</div>
+
+<h3 class="text-4xl font-bold text-center mb-8 gold-text">
+
+King of Real Estate Investment
+
+</h3>
+
+<div class="grid grid-cols-2 gap-5">
+
+<div class="bg-white/10 rounded-2xl p-6 text-center glow-hover border border-transparent">
+
+<h4 class="counter text-4xl font-bold text-[#f5b042]" data-target="250">
+0
+</h4>
+
+<p class="text-gray-200 mt-2">
+Properties Sold
+</p>
+
+</div>
+
+<div class="bg-white/10 rounded-2xl p-6 text-center glow-hover border border-transparent">
+
+<h4 class="counter text-4xl font-bold text-[#f5b042]" data-target="180">
+0
+</h4>
+
+<p class="text-gray-200 mt-2">
+Happy Clients
+</p>
+
+</div>
+
+<div class="bg-white/10 rounded-2xl p-6 text-center glow-hover border border-transparent">
+
+<h4 class="counter text-4xl font-bold text-[#f5b042]" data-target="5">
+0
+</h4>
+
+<p class="text-gray-200 mt-2">
+Years Experience
+</p>
+
+</div>
+
+<div class="bg-white/10 rounded-2xl p-6 text-center glow-hover border border-transparent">
+
+<h4 class="counter text-4xl font-bold text-[#f5b042]" data-target="28">
+0
+</h4>
+
+<p class="text-gray-200 mt-2">
+ROI %
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROPERTIES -->
+<section id="properties" class="py-24">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="text-center mb-16 fade-up">
+
+<p class="uppercase tracking-[4px] text-sm font-semibold text-[#d4a017]">
+Featured Properties
+</p>
+
+<h2 class="text-5xl font-bold mt-4 text-[#1e2a47]">
+
+Luxury Investment Territories
+
+</h2>
+
+</div>
+
+<div class="grid md:grid-cols-2 xl:grid-cols-4 gap-8">
+
+<!-- CARD -->
+<div class="property-card bg-white rounded-[30px] overflow-hidden border border-transparent fade-up">
+
+<div class="paw-hover">
+<i class="fas fa-paw"></i>
+</div>
+
+<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1200&auto=format&fit=crop"
+class="h-60 w-full object-cover">
+
+<div class="p-6">
+
+<h3 class="text-2xl font-bold mb-3">
+Commercial Office Space
+</h3>
+
+<p class="text-[#d4a017] text-xl font-bold mb-2">
+Rs. 4.5 Crore
+</p>
+
+<p class="text-gray-600">
+Caesar's Tower
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+<div class="property-card bg-white rounded-[30px] overflow-hidden border border-transparent fade-up">
+
+<div class="paw-hover">
+<i class="fas fa-paw"></i>
+</div>
+
+<img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1200&auto=format&fit=crop"
+class="h-60 w-full object-cover">
+
+<div class="p-6">
+
+<h3 class="text-2xl font-bold mb-3">
+2-Bedroom Apartment
+</h3>
+
+<p class="text-[#d4a017] text-xl font-bold mb-2">
+Rs. 1.8 Crore
+</p>
+
+<p class="text-gray-600">
+Fowler Lines
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+<div class="property-card bg-white rounded-[30px] overflow-hidden border border-transparent fade-up">
+
+<div class="paw-hover">
+<i class="fas fa-paw"></i>
+</div>
+
+<img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1200&auto=format&fit=crop"
+class="h-60 w-full object-cover">
+
+<div class="p-6">
+
+<h3 class="text-2xl font-bold mb-3">
+Investment Land Parcel
+</h3>
+
+<p class="text-[#d4a017] text-xl font-bold mb-2">
+Rs. 2.2 Crore
+</p>
+
+<p class="text-gray-600">
+Karachi Cantonment
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD -->
+<div class="property-card bg-white rounded-[30px] overflow-hidden border border-transparent fade-up">
+
+<div class="paw-hover">
+<i class="fas fa-paw"></i>
+</div>
+
+<img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1200&auto=format&fit=crop"
+class="h-60 w-full object-cover">
+
+<div class="p-6">
+
+<h3 class="text-2xl font-bold mb-3">
+Luxury 3-Bedroom Suite
+</h3>
+
+<p class="text-[#d4a017] text-xl font-bold mb-2">
+Rs. 3.8 Crore
+</p>
+
+<p class="text-gray-600">
+Shahra-e-Faisal
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- INVESTMENTS -->
+<section id="investments" class="py-24 bg-white">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="text-center mb-16 fade-up">
+
+<p class="uppercase tracking-[4px] text-sm font-semibold text-[#d4a017]">
+Investment Opportunities
+</p>
+
+<h2 class="text-5xl font-bold mt-4 text-[#1e2a47]">
+
+Build Your Financial Kingdom
+
+</h2>
+
+</div>
+
+<div class="grid md:grid-cols-2 xl:grid-cols-4 gap-8">
+
+<div class="bg-[#fef8e8] p-8 rounded-[30px] border border-transparent glow-hover fade-up">
+
+<div class="text-5xl text-[#d4a017] mb-6">
+<i class="fas fa-shield-cat"></i>
+</div>
+
+<h3 class="text-2xl font-bold mb-4">
+Secure Investment
+</h3>
+
+<p class="text-gray-600">
+Trusted partnerships ensuring maximum security and stable returns.
+</p>
+
+</div>
+
+<div class="bg-[#fef8e8] p-8 rounded-[30px] border border-transparent glow-hover fade-up">
+
+<div class="text-5xl text-[#d4a017] mb-6">
+<i class="fas fa-chart-line"></i>
+</div>
+
+<h3 class="text-2xl font-bold mb-4">
+High ROI
+</h3>
+
+<p class="text-gray-600">
+Impressive return on investment through strategic property opportunities.
+</p>
+
+</div>
+
+<div class="bg-[#fef8e8] p-8 rounded-[30px] border border-transparent glow-hover fade-up">
+
+<div class="text-5xl text-[#d4a017] mb-6">
+<i class="fas fa-heart"></i>
+</div>
+
+<h3 class="text-2xl font-bold mb-4">
+Caring Staff
+</h3>
+
+<p class="text-gray-600">
+Professional and cooperative team guiding you throughout your journey.
+</p>
+
+</div>
+
+<div class="bg-[#fef8e8] p-8 rounded-[30px] border border-transparent glow-hover fade-up">
+
+<div class="text-5xl text-[#d4a017] mb-6">
+<i class="fas fa-paw"></i>
+</div>
+
+<h3 class="text-2xl font-bold mb-4">
+Multiple Options
+</h3>
+
+<p class="text-gray-600">
+Commercial, residential, and land investment opportunities available.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- REVIEWS -->
+<section class="py-24">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="text-center mb-16 fade-up">
+
+<p class="uppercase tracking-[4px] text-sm font-semibold text-[#d4a017]">
+Client Reviews
+</p>
+
+<h2 class="text-5xl font-bold mt-4 text-[#1e2a47]">
+
+Trusted by Investors
+
+</h2>
+
+</div>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="bg-white p-8 rounded-[30px] shadow-lg glow-hover border border-transparent fade-up">
+
+<div class="stars text-xl mb-5">
+
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+
+</div>
+
+<p class="text-gray-700 leading-relaxed mb-6">
+
+"Before choosing a real estate agent, I conducted a lot of research... investment opportunities"
+
+</p>
+
+<h4 class="font-bold text-xl text-[#1e2a47]">
+Umar abbasi
+</h4>
+
+</div>
+
+<div class="bg-white p-8 rounded-[30px] shadow-lg glow-hover border border-transparent fade-up">
+
+<div class="stars text-xl mb-5">
+
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+
+</div>
+
+<p class="text-gray-700 leading-relaxed mb-6">
+
+"Highly Recommended. Hard working and very cooperative staff. Best and reliable place to secure your investment. Credit goes to CEO Sajjad Ahmed Gondal"
+
+</p>
+
+<h4 class="font-bold text-xl text-[#1e2a47]">
+Fatima RaSoOL
+</h4>
+
+</div>
+
+<div class="bg-white p-8 rounded-[30px] shadow-lg glow-hover border border-transparent fade-up">
+
+<div class="stars text-xl mb-5">
+
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+
+</div>
+
+<p class="text-gray-700 leading-relaxed mb-6">
+
+"Lions marketing is Very much fair and professionalism. I got impressive Return on my investments"
+
+</p>
+
+<h4 class="font-bold text-xl text-[#1e2a47]">
+Faheem Abbasi
+</h4>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CEO -->
+<section id="about" class="py-24 bg-[#1e2a47] text-white relative overflow-hidden">
+
+<div class="absolute right-10 top-10 text-[220px] text-[#d4a017]/10">
+🦁
+</div>
+
+<div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+
+<div class="lion-logo text-8xl mb-8 text-[#f5b042]">
+
+🦁
+
+</div>
+
+<h2 class="text-5xl font-bold gold-text mb-8">
+
+A Message from the King of Investments
+
+</h2>
+
+<p class="text-xl leading-relaxed text-gray-200 mb-10">
+
+“At Lions Network Marketing, our mission is to secure your future with trustworthy investments, premium properties, and exceptional professionalism.”
+
+</p>
+
+<h3 class="text-3xl font-bold text-[#f5b042]">
+
+Sajjad Ahmed Gondal
+
+</h3>
+
+<p class="text-gray-300 mt-2">
+CEO - Lions Network Marketing
+</p>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 bg-white">
+
+<div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16">
+
+<!-- INFO -->
+<div>
+
+<p class="uppercase tracking-[4px] text-sm font-semibold text-[#d4a017]">
+Contact Us
+</p>
+
+<h2 class="text-5xl font-bold mt-4 mb-10 text-[#1e2a47]">
+
+Claim Your Territory Today
+
+</h2>
+
+<div class="space-y-8">
+
+<div class="flex gap-5">
+
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#d4a017] to-[#f5b042] flex items-center justify-center text-white text-xl">
+
+<i class="fas fa-phone"></i>
+
+</div>
+
+<div>
+
+<h4 class="text-2xl font-bold">
+Phone
+</h4>
+
+<p class="text-gray-600">
++92 21 32780495
+</p>
+
+</div>
+
+</div>
+
+<div class="flex gap-5">
+
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#d4a017] to-[#f5b042] flex items-center justify-center text-white text-xl">
+
+<i class="fas fa-location-dot"></i>
+
+</div>
+
+<div>
+
+<h4 class="text-2xl font-bold">
+Office Address
+</h4>
+
+<p class="text-gray-600 leading-relaxed">
+
+Office No. 808,809, 8th floor, Caesar's Tower,<br>
+Main Shahra-e-Faisal, Karachi Cantonment Fowler Lines, Karachi
+
+</p>
+
+</div>
+
+</div>
+
+<div class="flex gap-5">
+
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#d4a017] to-[#f5b042] flex items-center justify-center text-white text-xl">
+
+<i class="fas fa-clock"></i>
+
+</div>
+
+<div>
+
+<h4 class="text-2xl font-bold">
+Hours
+</h4>
+
+<p class="text-gray-600">
+Open until 6:00 PM
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MAP -->
+<div class="mt-10 rounded-[30px] overflow-hidden shadow-xl">
+
+<iframe
+src="https://maps.google.com/maps?q=Caesars%20Tower%20Shahra%20e%20Faisal%20Karachi&t=&z=13&ie=UTF8&iwloc=&output=embed"
+width="100%"
+height="320"
+style="border:0;"
+loading="lazy">
+</iframe>
+
+</div>
+
+</div>
+
+<!-- FORM -->
+<div class="bg-[#fef8e8] p-10 rounded-[35px] shadow-xl border border-[#d4a017]/10">
+
+<h3 class="text-4xl font-bold mb-8 text-[#1e2a47]">
+
+Investment Inquiry
+
+</h3>
+
+<form
+name="contact"
+method="POST"
+data-netlify="true"
+class="space-y-5">
+
+<input type="hidden" name="form-name" value="contact">
+
+<input
+type="text"
+name="name"
+placeholder="Your Name"
+required
+class="w-full px-5 py-4 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#d4a017]">
+
+<input
+type="tel"
+name="phone"
+placeholder="Phone Number"
+required
+class="w-full px-5 py-4 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#d4a017]">
+
+<input
+type="email"
+name="email"
+placeholder="Email Address"
+required
+class="w-full px-5 py-4 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#d4a017]">
+
+<select
+name="interest"
+class="w-full px-5 py-4 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#d4a017]">
+
+<option>Investment Interest</option>
+<option>Commercial Office</option>
+<option>Residential Apartment</option>
+<option>Land Investment</option>
+<option>Luxury Suite</option>
+
+</select>
+
+<textarea
+name="message"
+rows="5"
+placeholder="Tell us about your investment goals..."
+required
+class="w-full px-5 py-4 rounded-2xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#d4a017]"></textarea>
+
+<button
+type="submit"
+class="w-full gold-btn text-white py-4 rounded-2xl font-semibold text-lg transition">
+
+Claim Your Territory
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-paws bg-[#1e2a47] text-white py-16 relative overflow-hidden">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="grid md:grid-cols-3 gap-12 mb-12">
+
+<div>
+
+<div class="flex items-center gap-4 mb-6">
+
+<div class="lion-logo w-14 h-14 rounded-full bg-gradient-to-br from-[#d4a017] to-[#f5b042] flex items-center justify-center text-white text-3xl">
+
+🦁
+
+</div>
+
+<div>
+
+<h3 class="text-2xl font-bold gold-text">
+LIONS NETWORK
+</h3>
+
+<p class="text-sm text-gray-300">
+Proud as a Lion. Trusted Since 2020
+</p>
+
+</div>
+
+</div>
+
+<p class="text-gray-300 leading-relaxed">
+
+Professional investment consultancy delivering secure opportunities and premium properties in Karachi.
+
+</p>
+
+</div>
+
+<div>
+
+<h4 class="text-2xl font-bold mb-6">
+Quick Links
+</h4>
+
+<div class="space-y-3 text-gray-300">
+
+<a href="#home" class="block hover:text-white transition">
+Home
+</a>
+
+<a href="#properties" class="block hover:text-white transition">
+Properties
+</a>
+
+<a href="#investments" class="block hover:text-white transition">
+Investments
+</a>
+
+<a href="#contact" class="block hover:text-white transition">
+Contact
+</a>
+
+</div>
+
+</div>
+
+<div>
+
+<h4 class="text-2xl font-bold mb-6">
+Google Rating
+</h4>
+
+<div class="stars text-xl mb-3">
+
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+
+</div>
+
+<p class="text-gray-300">
+4.4 Rating • 14 Reviews
+</p>
+
+<p class="text-gray-300 mt-2">
+Open until 6:00 PM
+</p>
+
+</div>
+
+</div>
+
+<div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between gap-4 text-sm text-gray-300">
+
+<p>
+© 2026 Lions Network Marketing. All rights reserved.
+</p>
+
+<p>
+Built for premium real estate investment experiences.
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/922132780495"
+target="_blank"
+class="whatsapp">
+
+<i class="fab fa-whatsapp"></i>
+
+</a>
+
+<!-- JS -->
+<script>
+
+/* FADE UP */
+const fadeEls = document.querySelectorAll('.fade-up');
+
+const observer = new IntersectionObserver((entries)=>{
+
+entries.forEach((entry,index)=>{
+
+if(entry.isIntersecting){
+
+setTimeout(()=>{
+entry.target.classList.add('show');
+},index*120);
+
+}
+
+});
+
+},{threshold:0.15});
+
+fadeEls.forEach(el=>observer.observe(el));
+
+/* COUNTER */
+const counters=document.querySelectorAll('.counter');
+
+counters.forEach(counter=>{
+
+const update=()=>{
+
+const target=+counter.getAttribute('data-target');
+const count=+counter.innerText;
+
+const increment=target/80;
+
+if(count<target){
+
+counter.innerText=Math.ceil(count+increment);
+
+setTimeout(update,25);
+
+}else{
+
+counter.innerText=target;
+
+}
+
+};
+
+update();
+
+});
+
+</script>
+
+</body>
+</html>
